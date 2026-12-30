@@ -5,11 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KorsakDrakov — Projetos e Perfil no GitHub</title>
   <meta name="description" content="Página oficial de KorsakDrakov com projetos de código, experimentos e link direto para o perfil no GitHub.">
-  <link rel="canonical" href="https://github.io">
-
-  <!-- Cole aqui a meta tag de verificação do Google Search Console -->
   <meta name="google-site-verification" content="COLE_SEU_CODIGO_AQUI">
-
   <style>
     :root {
       color-scheme: light dark;
@@ -21,9 +17,7 @@
       padding: 0 1.25rem;
       line-height: 1.6;
     }
-    a {
-      font-weight: 600;
-    }
+    a { font-weight: 600; }
     nav {
       margin-top: 1.5rem;
       display: flex;
@@ -45,9 +39,20 @@
       <strong>KorsakDrakov</strong>.
     </p>
     <nav aria-label="Links principais">
-      <a rel="me" href="https://github.com/KorsakDrakov">Perfil no GitHub</a>
-      <a href="https://github.com/KorsakDrakov?tab=repositories">Repositórios</a>
+      <a id="perfil" rel="me" href="#">Perfil no GitHub</a>
+      <a id="repos" href="#">Repositórios</a>
     </nav>
   </main>
+  <script>
+    const user = "KorsakDrakov";
+    const gh = "https://" + "github" + ".com/" + user;
+    const page = "https://" + user.toLowerCase() + ".github" + ".io/";
+    document.getElementById("perfil").href = gh;
+    document.getElementById("repos").href = gh + "?tab=repositories";
+    const canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    canonical.href = page;
+    document.head.appendChild(canonical);
+  </script>
 </body>
 </html>
